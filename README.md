@@ -5,8 +5,10 @@ does not include an embedding model, vector database, indexing strategy, or prov
 belong in separately installable provider adapters, so applications can keep the same search
 contract when changing infrastructure.
 
+From the Orbit workspace root, install the package with:
+
 ```bash
-python -m pip install orbit-vector
+python -m pip install -e ./orbit-vector
 ```
 
 ## Contract
