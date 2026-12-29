@@ -5,11 +5,7 @@ does not include an embedding model, vector database, indexing strategy, or prov
 belong in separately installable provider adapters, so applications can keep the same search
 contract when changing infrastructure.
 
-From the Orbit workspace root, install the package with:
-
-```bash
-python -m pip install -e ./orbit-vector
-```
+Install the package from the package sources configured for your application.
 
 ## Contract
 
@@ -35,8 +31,8 @@ Orbit Core → orbit-vector capability → vendor adapter
 ```
 
 Core does not depend on this optional package. Provider adapters depend on this package's stable
-contract and own vendor-specific clients, credentials, configuration, and error translation. No
-vendor adapter is included in this workspace yet.
+contract and own vendor-specific clients, credentials, configuration, and error translation. This
+package does not include a provider adapter.
 
 ## Documentation
 
