@@ -6,6 +6,8 @@ Notable changes to `orbit-vector` are recorded here.
 
 ### Documentation
 
+- Replace the workspace-root install command with package-source guidance and clarify the provider
+  adapter boundary.
 - Clarify that provider adapters are separate from the vector capability package.
 - Initial release notes for typed provider-neutral embeddings, records, matches, and the asynchronous
   vector store protocol.
