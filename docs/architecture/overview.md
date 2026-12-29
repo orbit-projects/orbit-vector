@@ -38,4 +38,5 @@ that a database round trip preserves metadata types or ordering; adapters should
 
 Do not add vendor imports or vendor configuration to this package. Keep common value semantics
 here, provider SDKs in adapters, and application embedding generation, access policy, and data
-retention in their owning packages/application. No provider adapter is included in this checkout.
+retention in their owning packages/application. This capability package does not include a
+provider adapter.
