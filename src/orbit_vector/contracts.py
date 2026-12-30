@@ -72,8 +72,8 @@ class VectorRecord(BaseModel):
         """Prevent identifiers that are empty after trimming whitespace."""
         if not value.strip():
             raise ValueError("Vector record IDs must not be blank.")
-        if any(ord(character) < 32 or ord(character) == 127 for character in value):
-            raise ValueError("Vector record IDs cannot contain control characters.")
+        if not value.isprintable():
+            raise ValueError("Vector record IDs must contain printable text only.")
         return value
 
     @field_validator("metadata")
@@ -90,10 +90,10 @@ class VectorRecord(BaseModel):
                 raise ValueError("Metadata keys must be non-empty strings within the size limit.")
             if isinstance(value, str) and len(value) > _MAX_METADATA_TEXT:
                 raise ValueError("Metadata text values exceed the size limit.")
-            if any(ord(char) < 32 or ord(char) == 127 for char in key):
-                raise ValueError("Metadata keys cannot contain control characters.")
-            if isinstance(value, str) and any(ord(char) < 32 or ord(char) == 127 for char in value):
-                raise ValueError("Metadata text values cannot contain control characters.")
+            if not key.isprintable():
+                raise ValueError("Metadata keys must contain printable text only.")
+            if isinstance(value, str) and not value.isprintable():
+                raise ValueError("Metadata text values must contain printable text only.")
             if (
                 isinstance(value, int)
                 and not isinstance(value, bool)
