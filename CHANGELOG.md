@@ -4,6 +4,10 @@ Notable changes to `orbit-vector` are recorded here.
 
 ## Unreleased
 
+### Fixed
+
+- Reject nonprintable Unicode in record IDs and metadata keys/values.
+
 ### Documentation
 
 - Replace the workspace-root install command with package-source guidance and clarify the provider

@@ -61,6 +61,24 @@ def test_record_validates_identity_and_copies_scalar_metadata() -> None:
         )
 
 
+@pytest.mark.parametrize("value", ["\u0085", "\ud800"])
+@pytest.mark.parametrize("field", ["id", "metadata_key", "metadata_value"])
+def test_record_rejects_nonprintable_unicode(value: str, field: str) -> None:
+    """Record text must not carry C1 controls or isolated surrogate code points."""
+    metadata = {"key": "value"}
+    if field == "metadata_key":
+        metadata = {value: "value"}
+    elif field == "metadata_value":
+        metadata = {"key": value}
+
+    with pytest.raises(ValidationError):
+        VectorRecord(
+            id=value if field == "id" else "doc",
+            embedding=VectorEmbedding(values=(1.0,)),
+            metadata=metadata,
+        )
+
+
 def test_vector_payload_sizes_are_bounded() -> None:
     """The provider-neutral boundary caps dimension and metadata amplification."""
     with pytest.raises(ValidationError):

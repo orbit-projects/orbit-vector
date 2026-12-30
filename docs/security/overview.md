@@ -19,10 +19,10 @@ network transport. Provider adapters must use supported authentication, protect 
 verify TLS certificates, apply least privilege, and configure bounded timeouts. Separate indexes,
 namespaces, or credentials as required by the chosen provider's documented isolation model.
 
-Treat IDs, metadata, and query inputs as untrusted. The models reject control characters in IDs
-and metadata text, cap dimensions and metadata volume, require finite vector and score values, and
-bound metadata integers to signed 64-bit. These checks do not replace provider-specific validation
-for index dimensions, payload size, reserved fields, filters, or resource quotas.
+Treat IDs, metadata, and query inputs as untrusted. The models require printable IDs and metadata
+text, cap dimensions and metadata volume, require finite vector and score values, and bound
+metadata integers to signed 64-bit. These checks do not replace provider-specific validation for
+index dimensions, payload size, reserved fields, filters, or resource quotas.
 
 ## Vulnerability reporting
 
